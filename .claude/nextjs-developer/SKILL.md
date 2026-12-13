@@ -1,5 +1,5 @@
 ---
-name: nextjs-app-router-fundamentals
+name: nextjs-developer
 description: Guide for working with Next.js App Router (Next.js 16+). Use when migrating from Pages Router to App Router, creating layouts, implementing routing, handling metadata, or building Next.js 16+ applications. Activates for App Router migration, layout creation, routing patterns, or Next.js 16+ development tasks.
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash
 ---
@@ -344,7 +344,7 @@ app/
 
 ```typescript
 export default function RootLayout({ children }) {
-  return <div>{children}</div>; // Missing <html> and <body>
+  return <div>{ children } < /div>; / / Missing < html > and<body>;
 }
 ```
 
@@ -635,7 +635,7 @@ export async function generateStaticParams() {
 ```typescript
 export async function generateStaticParams() {
   const items = await fetch("https://api.example.com/items").then((r) =>
-    r.json()
+    r.json(),
   );
   return items.map((item) => ({ id: item.id }));
 }
@@ -742,19 +742,16 @@ When asked to "write" or "implement" `generateStaticParams`:
 When migrating or building with App Router, verify:
 
 1. **Structure:**
-
    - `app/` directory exists
    - Root `layout.tsx` exists with `<html>` and `<body>`
    - Each route has a `page.tsx` file
 
 2. **Metadata:**
-
    - No `next/head` imports in App Router
    - Metadata exported from pages or layouts
    - Metadata properly typed with `Metadata` type
 
 3. **Navigation:**
-
    - Using `Link` component from `next/link`
    - Not using plain `<a>` tags for internal navigation
 
